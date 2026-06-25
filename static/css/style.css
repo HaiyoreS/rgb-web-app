@@ -1,0 +1,187 @@
+body {
+    margin: 0;
+    padding: 20px;
+
+    font-family: Arial, sans-serif;
+
+    background-color: #f4f6f8;
+}
+
+h1 {
+    text-align: center;
+    
+    color: #2c3e50;
+
+    margin-bottom: 20px;
+}
+
+/* Основная сетка */
+
+.main-layout {
+
+    display: grid;
+
+    grid-template-columns: 320px 1fr;
+
+    gap: 20px;
+
+    align-items: start;
+}
+
+/* Левая колонка */
+
+.sidebar {
+
+    position: sticky;
+
+    top: 20px;
+}
+
+form {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+label {
+
+    display: block;
+
+    margin-top: 12px;
+
+    margin-bottom: 5px;
+
+    font-weight: bold;
+}
+
+input[type="file"],
+input[type="text"],
+select {
+
+    width: 100%;
+
+    padding: 8px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+}
+
+button {
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 10px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background-color: #3498db;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+button:hover {
+
+    background-color: #2980b9;
+}
+
+/* Правая часть */
+
+.content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.images-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+/* Карточки */
+
+.card {
+
+    background: white;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    text-align: center;
+}
+
+.card img {
+
+    width: 100%;
+
+    height: auto;
+}
+
+/* Для графиков */
+
+.graph-card img {
+
+    max-height: 350px;
+
+    object-fit: contain;
+}
+
+/* Ошибка */
+
+.error {
+
+    background-color: #e74c3c;
+
+    color: white;
+
+    padding: 10px;
+
+    border-radius: 5px;
+
+    margin-bottom: 10px;
+}
+
+/* Адаптивность */
+
+@media (max-width: 1100px) {
+
+    .main-layout {
+
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+
+        position: static;
+    }
+
+    .images-grid {
+
+        grid-template-columns: 1fr;
+    }
+}

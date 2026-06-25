@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Изменение RGB каналов</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+</head>
+
+<body>
+
+<h1>Изменение цветовых каналов изображения</h1>
+
+<div class="main-layout">
+
+    <!-- Левая панель -->
+    <div class="sidebar">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <label>
+                Выберите изображение
+            </label>
+
+            <input type="file"
+                   name="image"
+                   accept="image/*"
+                   required>
+
+            <label>
+                Порядок каналов
+            </label>
+
+            <select name="channel_order">
+
+                <option value="RGB">RGB</option>
+                <option value="RBG">RBG</option>
+                <option value="GRB">GRB</option>
+                <option value="GBR">GBR</option>
+                <option value="BRG">BRG</option>
+                <option value="BGR">BGR</option>
+
+            </select>
+
+            <label>
+                Капча: {{ captcha_question }}
+            </label>
+
+            <input type="text"
+                   name="captcha"
+                   placeholder="Введите ответ"
+                   required>
+
+            <button type="submit">
+                Обработать изображение
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Правая панель -->
+    <div class="content">
+
+        {% if image_name and result_name %}
+
+        <div class="images-grid">
+
+            <div class="card">
+                <h3>Исходное изображение</h3>
+
+                <img src="{{ url_for(
+                'static',
+                filename='uploads/' + image_name) }}">
+            </div>
+
+            <div class="card">
+                <h3>Преобразованное изображение</h3>
+
+                <img src="{{ url_for(
+                'static',
+                filename='results/' + result_name) }}">
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% if histogram_name %}
+
+        <div class="card graph-card">
+
+            <h3>Гистограмма распределения цветов</h3>
+
+            <img src="{{ url_for(
+            'static',
+            filename='results/' + histogram_name) }}">
+
+        </div>
+
+        {% endif %}
+
+        {% if horizontal_name %}
+
+        <div class="card graph-card">
+
+            <h3>Среднее значение цвета по горизонтали</h3>
+
+            <img src="{{ url_for(
+            'static',
+            filename='results/' + horizontal_name) }}">
+
+        </div>
+
+        {% endif %}
+
+        {% if vertical_name %}
+
+        <div class="card graph-card">
+
+            <h3>Среднее значение цвета по вертикали</h3>
+
+            <img src="{{ url_for(
+            'static',
+            filename='results/' + vertical_name) }}">
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
